@@ -1,0 +1,11 @@
+--male and female churn rate
+SELECT
+    Gender,
+    COUNT(*) AS total_customers,
+    COUNT(*) FILTER (WHERE Exited = 1) AS churned_customers,
+	round(
+	COUNT(*) FILTER (WHERE Exited = 1)*100.0/count(*),2
+	)as churn_rate_percentage
+FROM churn_modelling
+GROUP BY Gender
+ORDER BY churned_customers DESC;
